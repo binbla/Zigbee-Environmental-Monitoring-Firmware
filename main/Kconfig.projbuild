@@ -1,0 +1,31 @@
+menu "ZEMS board status LED"
+
+choice ZEMS_LED_COLOR_ORDER
+    prompt "WS2812 color byte order"
+    default ZEMS_LED_ORDER_RGB
+    help
+        Watch the red, green, blue sequence at startup. Change the byte
+        order if the installed LED consistently swaps red and green.
+
+config ZEMS_LED_ORDER_GRB
+    bool "GRB (datasheet byte order)"
+
+config ZEMS_LED_ORDER_RGB
+    bool "RGB (observed board byte order)"
+
+endchoice
+endmenu
+
+menu "ZEMS USB console"
+
+config ZEMS_USB_WARM_RESTART
+    bool "Warm CPU restart after hardware boot"
+    depends on ESP_CONSOLE_USB_SERIAL_JTAG
+    default y
+    help
+        Give the host time to enumerate USB and restart the CPU once before
+        application initialization. This avoids an intermittent silent CDC
+        IN endpoint after power-on or external reset on the tested board.
+        A software reset skips this step.
+
+endmenu

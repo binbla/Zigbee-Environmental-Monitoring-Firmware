@@ -1,0 +1,9 @@
+/build/
+/sdkconfig
+/sdkconfig.old
+/managed_components/
+/.cache/
+/build-*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
